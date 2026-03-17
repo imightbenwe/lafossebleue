@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Fosse Bleue | Chambres d'Hôtes in de Franse Ardennen</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts for a characteristic, rustic feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#2c4c5b',     // Deep "Fosse Bleue" color
+                            green: '#4a5d4e',    // Ardennes forest green
+                            light: '#fdfbf7',    // Warm off-white background
+                            sand: '#e8e1d5',     // Rustic sand/wood tone
+                            dark: '#2c2c2c'      // Soft black for text
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        body: ['"Lora"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fdfbf7;
+            color: #2c2c2c;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(44, 76, 91, 0.4), rgba(44, 76, 91, 0.8));
+        }
+
+        .rustic-shadow {
+            box-shadow: 0 10px 25px -5px rgba(44, 76, 91, 0.15), 0 8px 10px -6px rgba(44, 76, 91, 0.1);
+        }
+
+        /* Custom Date Picker Styling */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            opacity: 0.6;
+            transition: 0.2s;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-body antialiased selection:bg-brand-green selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-brand-light/95 backdrop-blur-sm shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fa-solid fa-leaf text-brand-green text-2xl"></i>
+                    <span class="font-serif text-2xl font-bold text-brand-blue tracking-wide">La Fosse Bleue</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-brand-dark hover:text-brand-green transition font-medium" data-i18n="nav_about">Over Ons</a>
+                    <a href="#rooms" class="text-brand-dark hover:text-brand-green transition font-medium" data-i18n="nav_rooms">Kamers</a>
+                    <a href="#dining" class="text-brand-dark hover:text-brand-green transition font-medium" data-i18n="nav_dining">Dineren</a>
+                    <a href="#booking" class="bg-brand-green text-white px-6 py-2 rounded-full hover:bg-brand-blue transition font-medium rustic-shadow" data-i18n="nav_book">Reserveren</a>
+                    
+                    <!-- Language Toggle -->
+                    <div class="flex items-center gap-2 border-l border-brand-sand pl-6">
+                        <button onclick="setLang('nl')" id="btn-nl" class="font-bold text-brand-green underline underline-offset-4">NL</button>
+                        <span class="text-gray-300">|</span>
+                        <button onclick="setLang('en')" id="btn-en" class="text-gray-400 hover:text-brand-dark transition">EN</button>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center gap-4">
+                    <div class="flex items-center gap-2">
+                        <button onclick="setLang('nl')" id="btn-nl-mob" class="font-bold text-brand-green underline underline-offset-4">NL</button>
+                        <span class="text-gray-300">|</span>
+                        <button onclick="setLang('en')" id="btn-en-mob" class="text-gray-400">EN</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 w-full h-full">
+            <img src="https://impro.usercontent.one/appid/oneComWsb/domain/lafossebleue.com/media/lafossebleue.com/onewebmedia/IMG_20191231_163309982.jpg?etag=%2214b1e3-5e2affe2%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=2500,1875&quality=85" 
+                 alt="La Fosse Bleue in the snow" 
+                 class="w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16">
+            <h2 class="text-brand-sand font-serif text-xl md:text-2xl italic mb-4" data-i18n="hero_sub">Chambres d'Hôtes & Table d'Hôtes</h2>
+            <h1 class="text-white font-serif text-5xl md:text-7xl font-bold mb-6 drop-shadow-lg leading-tight" data-i18n="hero_title">Welkom in de Franse Ardennen</h1>
+            <p class="text-brand-light text-lg md:text-xl mb-10 max-w-2xl mx-auto opacity-90" data-i18n="hero_desc">Vakantie weg van de massa. Geniet van rust, ruimte en natuur in ons 200 jaar oude huis.</p>
+            <a href="#booking" class="inline-block bg-brand-sand text-brand-blue font-serif font-bold text-lg px-8 py-4 rounded-full hover:bg-white hover:text-brand-green transition-all transform hover:scale-105 rustic-shadow" data-i18n="hero_btn">Ontdek & Reserveer</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-4 bg-brand-light relative">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            
+            <div class="space-y-6 relative z-10">
+                <div class="flex items-center gap-4 mb-2">
+                    <div class="h-[1px] w-12 bg-brand-green"></div>
+                    <span class="text-brand-green uppercase tracking-widest text-sm font-bold" data-i18n="about_label">Onze Plek</span>
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl text-brand-blue font-bold leading-tight" data-i18n="about_title">Een Thuis Ver Weg Van Huis</h2>
+                <p class="text-lg text-gray-700 leading-relaxed" data-i18n="about_p1">
+                    Een paar uur rijden van Nederland en u bent op vakantie. Midden in een groen landschap ligt onze chambre d'hôtes. Wij zijn Majella en Peter, en in 2016 hebben we dit prachtige, 200 jaar oude huis gekocht en volledig gerenoveerd.
+                </p>
+                <p class="text-lg text-gray-700 leading-relaxed" data-i18n="about_p2">
+                    We delen deze plek graag met natuurliefhebbers, rustzoekers en wandelaars. We wonen hier samen met onze 4 honden, 2 katten, 2 schapen en kippen. Uw hond is bij ons (in overleg) dan ook van harte welkom! We hanteren een minimumleeftijd van 18 jaar voor onze gasten om de rust te garanderen.
+                </p>
+                <div class="pt-6 grid grid-cols-2 gap-6">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-paw text-brand-green mt-1 text-xl"></i>
+                        <div>
+                            <h4 class="font-bold text-brand-blue" data-i18n="feat_dogs_title">Honden Welkom</h4>
+                            <p class="text-sm text-gray-600" data-i18n="feat_dogs_desc">Zindelijk en sociaal? Neem uw viervoeter mee.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-leaf text-brand-green mt-1 text-xl"></i>
+                        <div>
+                            <h4 class="font-bold text-brand-blue" data-i18n="feat_nature_title">Puur Natuur</h4>
+                            <p class="text-sm text-gray-600" data-i18n="feat_nature_desc">Direct wandelen vanaf ons terrein aan de rivier.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image Composition -->
+            <div class="relative h-[600px] w-full hidden md:block">
+                <img src="https://impro.usercontent.one/appid/oneComWsb/domain/lafossebleue.com/media/lafossebleue.com/onewebmedia/wij%20zwart%20wit.jpg?etag=%22a8f1-6038c782%22&sourceContentType=image%2Fjpeg&quality=85" 
+                     alt="Majella en Peter" 
+                     class="absolute top-0 right-0 w-2/3 h-[400px] object-cover rounded-t-[100px] rounded-br-2xl rounded-bl-[100px] rustic-shadow z-20 border-8 border-brand-light" />
+                <img src="https://impro.usercontent.one/appid/oneComWsb/domain/lafossebleue.com/media/lafossebleue.com/onewebmedia/4honden.jpg?etag=%225a589-63a5c974%22&sourceContentType=image%2Fjpeg&quality=85" 
+                     alt="Onze Honden" 
+                     class="absolute bottom-0 left-0 w-3/4 h-[350px] object-cover rounded-b-[100px] rounded-tl-2xl rounded-tr-[100px] rustic-shadow z-10 border-8 border-brand-light" />
+                
+                <!-- Decorative element -->
+                <div class="absolute top-1/2 left-1/4 w-32 h-32 bg-brand-sand rounded-full -z-10 blur-2xl opacity-60"></div>
+            </div>
+            
+            <!-- Mobile single image fallback -->
+            <div class="md:hidden">
+                <img src="https://impro.usercontent.one/appid/oneComWsb/domain/lafossebleue.com/media/lafossebleue.com/onewebmedia/wij%20zwart%20wit.jpg?etag=%22a8f1-6038c782%22&sourceContentType=image%2Fjpeg&quality=85" 
+                     alt="Majella en Peter" 
+                     class="w-full h-auto rounded-3xl rustic-shadow" />
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" class="py-24 px-4 bg-brand-sand/30 border-y border-brand-sand">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <h2 class="font-serif text-4xl md:text-5xl text-brand-blue font-bold mb-6" data-i18n="rooms_title">Onze Gastenkamers</h2>
+            <p class="text-lg text-gray-700 max-w-2xl mx-auto" data-i18n="rooms_desc">
+                Sfeervol en comfortabel ingericht, met behoud van originele balken. Alle kamers beschikken over een eigen badkamer, comfortabele boxspring, WiFi en een zitje.
+            </p>
+        </div>
+
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+            <!-- Room Card 1 -->
+            <div class="bg-brand-light rounded-2xl overflow-hidden rustic-shadow group hover:-translate-y-2 transition-transform duration-300">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="https://impro.usercontent.one/appid/oneComWsb/domain/lafossebleue.com/media/lafossebleue.com/onewebmedia/IMG-20191120-WA0049.jpg?etag=%2216921-5e2db50b%22&sourceContentType=image%2Fjpeg&quality=85" 
+                         alt="Kamer Écureuil" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-brand-blue text-sm font-bold px-3 py-1 rounded-full">
+                        2 Personen
+                    </div>
+                </div>
+                <div class="p-8">
+                    <h3 class="font-serif text-2xl text-brand-blue font-bold mb-2">Écureuil & Rénard</h3>
+                    <p class="text-gray-600 mb-6" data-i18n="room_2p_desc">Onze sfeervolle 2-persoonskamers. Ruim opgezet met heerlijk lichtinval en uitzicht op de groene omgeving.</p>
+                    <ul class="text-sm text-gray-500 space-y-2 mb-6 border-t border-brand-sand pt-4">
+                        <li><i class="fa-solid fa-check text-brand-green mr-2"></i> Boxspring bedden</li>
+                        <li><i class="fa-solid fa-check text-brand-green mr-2"></i> Eigen badkamer</li>
+                        <li><i class="fa-solid fa-check text-brand-green mr-2"></i> Koffie & thee faciliteiten</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Room Card 2 -->
+            <div class="bg-brand-light rounded-2xl overflow-hidden rustic-shadow group hover:-translate-y-2 transition-transform duration-300">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="https://impro.usercontent.one/appid/oneComWsb/domain/lafossebleue.com/media/lafossebleue.com/onewebmedia/IMG-20171210-WA0006.jpg?etag=%222e613-5e2dec7a%22&sourceContentType=image%2Fjpeg&quality=85" 
+                         alt="Kamer Chevreuil" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-brand-blue text-sm font-bold px-3 py-1 rounded-full">
+                        Tot 4 Personen
+                    </div>
+                </div>
+                <div class="p-8">
+                    <h3 class="font-serif text-2xl text-brand-blue font-bold mb-2">Chevreuil & Sanglier</h3>
+                    <p class="text-gray-600 mb-6" data-i18n="room_4p_desc">Royale kamers, perfect als u net wat meer ruimte zoekt. Vernoemd naar de reeën en wilde zwijnen uit de bossen.</p>
+                    <ul class="text-sm text-gray-500 space-y-2 mb-6 border-t border-brand-sand pt-4">
+                        <li><i class="fa-solid fa-check text-brand-green mr-2"></i> Extra leefruimte</li>
+                        <li><i class="fa-solid fa-check text-brand-green mr-2"></i> Eigen badkamer</li>
+                        <li><i class="fa-solid fa-check text-brand-green mr-2"></i> Zicht op originele balken</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Room Details (Bathroom) -->
+            <div class="bg-brand-light rounded-2xl overflow-hidden rustic-shadow group hover:-translate-y-2 transition-transform duration-300">
+                <div class="h-64 overflow-hidden">
+                    <img src="https://impro.usercontent.one/appid/oneComWsb/domain/lafossebleue.com/media/lafossebleue.com/onewebmedia/badkamer.jpg?etag=%22f0fe-5e5015fc%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=452%2B602&extract=15%2B0%2B432%2B602&quality=85" 
+                         alt="Badkamer details" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 object-top" />
+                </div>
+                <div class="p-8">
+                    <h3 class="font-serif text-2xl text-brand-blue font-bold mb-2" data-i18n="sanitary_title">Modern Sanitair</h3>
+                    <p class="text-gray-600 mb-6" data-i18n="sanitary_desc">Rustieke charme gecombineerd met modern comfort. Alle kamers zijn uitgerust met frisse, goed onderhouden privé badkamers.</p>
+                    <ul class="text-sm text-gray-500 space-y-2 border-t border-brand-sand pt-4">
+                        <li><i class="fa-solid fa-shower text-brand-green mr-2"></i> Ruime douche</li>
+                        <li><i class="fa-solid fa-pump-soap text-brand-green mr-2"></i> Handdoeken inbegrepen</li>
+                        <li><i class="fa-solid fa-wind text-brand-green mr-2"></i> Föhn aanwezig</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dining Section -->
+    <section id="dining" class="py-24 px-4 bg-brand-light">
+        <div class="max-w-7xl mx-auto flex flex-col-reverse lg:flex-row gap-16 items-center">
+            
+            <!-- Food image grid -->
+            <div class="w-full lg:w-1/2 grid grid-cols-2 gap-4">
+                <img src="https://impro.usercontent.one/appid/oneComWsb/domain/lafossebleue.com/media/lafossebleue.com/onewebmedia/tables%20dhotes.jpg?etag=W%2F%222bcba-648da5b6%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=244%2B183&extract=9%2B0%2B235%2B183&quality=85" 
+                     alt="Table d'Hotes" class="w-full h-48 object-cover rounded-tl-3xl rounded-br-3xl rustic-shadow" />
+                <img src="https://impro.usercontent.one/appid/oneComWsb/domain/lafossebleue.com/media/lafossebleue.com/onewebmedia/champagne.jpg?etag=%221aad0-5e2c4f24%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=466%2B310&extract=90%2B17%2B172%2B270&quality=85" 
+                     alt="Champagne" class="w-full h-48 object-cover rounded-tr-3xl rounded-bl-3xl rustic-shadow mt-8" />
+                <img src="https://impro.usercontent.one/appid/oneComWsb/domain/lafossebleue.com/media/lafossebleue.com/onewebmedia/stookplaats.jpg?etag=%22594a43-60db6acb%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=430%2B323&extract=0%2B36%2B430%2B232&quality=85" 
+                     alt="Grillen" class="w-full h-48 object-cover rounded-3xl rustic-shadow col-span-2 object-center" />
+            </div>
+
+            <div class="w-full lg:w-1/2 space-y-8">
+                <div>
+                    <h2 class="font-serif text-4xl md:text-5xl text-brand-blue font-bold mb-4" data-i18n="dining_title">Geniet van ons Diner</h2>
+                    <p class="text-lg text-gray-700" data-i18n="dining_desc">
+                        Enkele keren per week verzorgen we bij voldoende animo een heerlijk 4-gangendiner. We gebruiken zoveel mogelijk producten uit de moestuin of van lokale producenten. 
+                    </p>
+                </div>
+
+                <div class="bg-brand-sand/30 p-8 rounded-3xl border border-brand-sand relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand-green/10 rounded-bl-full -z-0"></div>
+                    <h3 class="font-serif text-2xl text-brand-blue font-bold mb-2 relative z-10">Table d'Hôtes</h3>
+                    <p class="text-gray-600 mb-4 relative z-10" data-i18n="dining_menu">Gezellig samen dineren met een lekker glas wijn en een goed gesprek. Seizoensafhankelijke menu's (vegetarisch mogelijk).</p>
+                    <p class="font-bold text-brand-green text-xl relative z-10">€ 34,50 <span class="text-sm text-gray-500 font-normal">p.p.</span></p>
+                </div>
+
+                <div class="bg-brand-sand/30 p-8 rounded-3xl border border-brand-sand relative overflow-hidden">
+                    <h3 class="font-serif text-2xl text-brand-blue font-bold mb-2 relative z-10" data-i18n="grill_title">Grillen op ons Eiland</h3>
+                    <p class="text-gray-600 mb-4 relative z-10" data-i18n="grill_desc">Zelf avontuurlijk een houtvuur stoken en uw eten grillen op een prachtige plek aan de rivier. Wij zorgen voor salades, vlees/vega, hout én de afwas!</p>
+                    <p class="font-bold text-brand-green text-xl relative z-10">€ 19,00 <span class="text-sm text-gray-500 font-normal">p.p.</span></p>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Interactive Booking Section -->
+    <section id="booking" class="py-24 px-4 relative">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://impro.usercontent.one/appid/oneComWsb/domain/lafossebleue.com/media/lafossebleue.com/onewebmedia/IMG-20180928-WA0002.jpg?etag=%223fde5-5e2b0811%22&sourceContentType=image%2Fjpeg&quality=85" 
+                 alt="Surroundings" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-brand-blue/80 backdrop-blur-sm"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="text-center mb-10">
+                <h2 class="font-serif text-4xl md:text-5xl text-brand-light font-bold mb-4" data-i18n="book_title">Reserveer uw Verblijf</h2>
+                <p class="text-brand-sand text-lg" data-i18n="book_desc">Kies uw gewenste data en controleer de beschikbaarheid. Wij verheugen ons op uw komst.</p>
+            </div>
+
+            <!-- Booking Form -->
+            <div class="bg-brand-light rounded-3xl p-8 md:p-12 rustic-shadow">
+                <form id="bookingForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Check In -->
+                        <div>
+                            <label class="block text-brand-dark font-bold mb-2" data-i18n="label_checkin">Aankomst</label>
+                            <div class="relative">
+                                <i class="fa-regular fa-calendar absolute left-4 top-1/2 transform -translate-y-1/2 text-brand-green"></i>
+                                <input type="date" id="checkin" required
+                                       class="w-full bg-white border border-brand-sand rounded-xl py-3 pl-12 pr-4 focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green transition text-gray-700">
+                            </div>
+                        </div>
+                        
+                        <!-- Check Out -->
+                        <div>
+                            <label class="block text-brand-dark font-bold mb-2" data-i18n="label_checkout">Vertrek</label>
+                            <div class="relative">
+                                <i class="fa-regular fa-calendar absolute left-4 top-1/2 transform -translate-y-1/2 text-brand-green"></i>
+                                <input type="date" id="checkout" required
+                                       class="w-full bg-white border border-brand-sand rounded-xl py-3 pl-12 pr-4 focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green transition text-gray-700">
+                            </div>
+                        </div>
+
+                        <!-- Guests -->
+                        <div>
+                            <label class="block text-brand-dark font-bold mb-2" data-i18n="label_guests">Personen (Min. 18 jr)</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-user-group absolute left-4 top-1/2 transform -translate-y-1/2 text-brand-green"></i>
+                                <select id="guests" class="w-full bg-white border border-brand-sand rounded-xl py-3 pl-12 pr-4 focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green transition text-gray-700 appearance-none">
+                                    <option value="1">1 Persoon</option>
+                                    <option value="2" selected>2 Personen</option>
+                                    <option value="3">3 Personen</option>
+                                    <option value="4">4 Personen</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Room Preference -->
+                        <div>
+                            <label class="block text-brand-dark font-bold mb-2" data-i18n="label_room">Kamervoorkeur</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-bed absolute left-4 top-1/2 transform -translate-y-1/2 text-brand-green"></i>
+                                <select id="room_pref" class="w-full bg-white border border-brand-sand rounded-xl py-3 pl-12 pr-4 focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green transition text-gray-700 appearance-none">
+                                    <option value="any" data-i18n="opt_any">Geen voorkeur</option>
+                                    <option value="ecureuil">Écureuil (2p)</option>
+                                    <option value="renard">Rénard (2p)</option>
+                                    <option value="chevreuil">Chevreuil (4p)</option>
+                                    <option value="sanglier">Sanglier (4p)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Dogs -->
+                        <div class="md:col-span-2">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" id="bring_dog" class="w-5 h-5 text-brand-green border-brand-sand rounded focus:ring-brand-green">
+                                <span class="text-brand-dark font-medium" data-i18n="label_dog">Ik neem een hond mee (max. 1, 2e in overleg)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btn-submit" class="w-full bg-brand-green text-white font-serif font-bold text-xl py-4 rounded-xl hover:bg-brand-blue transition-colors mt-6 flex justify-center items-center gap-2">
+                        <span data-i18n="btn_check">Controleer Beschikbaarheid</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <!-- Feedback / Success Message (Hidden initially) -->
+                <div id="bookingFeedback" class="hidden mt-8 p-6 bg-brand-sand/40 border border-brand-green/30 rounded-xl text-center fade-in">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 text-brand-green mb-4">
+                        <i class="fa-solid fa-check text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-brand-blue font-bold mb-2" data-i18n="success_title">Geweldig nieuws!</h3>
+                    <p class="text-gray-700 mb-6" data-i18n="success_desc">Het lijkt erop dat we ruimte hebben op deze data. Klik hieronder om de aanvraag definitief naar ons door te sturen via e-mail.</p>
+                    <button class="bg-brand-blue text-white px-8 py-3 rounded-full hover:bg-brand-dark transition font-medium" data-i18n="btn_confirm">Bevestig Aanvraag</button>
+                </div>
+                
+                <!-- Loading state (Hidden initially) -->
+                <div id="bookingLoading" class="hidden mt-8 text-center fade-in">
+                    <i class="fa-solid fa-circle-notch fa-spin text-4xl text-brand-green mb-4"></i>
+                    <p class="text-brand-blue font-medium" data-i18n="loading_text">Even zoeken in onze agenda...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-brand-light py-16 px-4">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-12">
+            <div>
+                <h3 class="font-serif text-2xl font-bold text-brand-sand mb-6">La Fosse Bleue</h3>
+                <p class="text-gray-400 mb-4" data-i18n="footer_desc">Chambres d'Hôtes, Bed & breakfast, Table d'Hôtes in het hart van de Franse Ardennen.</p>
+                <div class="flex gap-4">
+                    <a href="https://facebook.com/pages/category/Bed-and-Breakfast/La-Fosse-Bleue-1110337092376796/" target="_blank" class="w-10 h-10 rounded-full bg-brand-light/10 flex items-center justify-center hover:bg-brand-green transition">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://instagram.com/fosse_bleue" target="_blank" class="w-10 h-10 rounded-full bg-brand-light/10 flex items-center justify-center hover:bg-brand-green transition">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div>
+                <h3 class="font-serif text-xl font-bold text-brand-sand mb-6" data-i18n="footer_contact">Contact</h3>
+                <ul class="space-y-4 text-gray-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-brand-green"></i>
+                        <span>Librecy, Signy l'Abbaye<br>Ardennes 08, France</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-brand-green"></i>
+                        <a href="mailto:info@lafossebleue.com" class="hover:text-brand-light transition">info@lafossebleue.com</a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="font-serif text-xl font-bold text-brand-sand mb-6" data-i18n="footer_links">Handig</h3>
+                <ul class="space-y-3 text-gray-400">
+                    <li><a href="#" class="hover:text-brand-green transition" data-i18n="link_terms">Algemene voorwaarden</a></li>
+                    <li><a href="#" class="hover:text-brand-green transition" data-i18n="link_camper">Camperplaats</a></li>
+                    <li><a href="#" class="hover:text-brand-green transition" data-i18n="link_newyear">Oud en Nieuw arrangement</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-brand-light/10 mt-12 pt-8 text-center text-gray-500 text-sm">
+            &copy; 2026 La Fosse Bleue. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- JavaScript for Language Toggle & Booking Logic -->
+    <script>
+        // 1. Language Data Dictionary
+        const translations = {
+            nl: {
+                nav_about: "Over Ons",
+                nav_rooms: "Kamers",
+                nav_dining: "Dineren",
+                nav_book: "Reserveren",
+                hero_sub: "Chambres d'Hôtes & Table d'Hôtes",
+                hero_title: "Welkom in de Franse Ardennen",
+                hero_desc: "Vakantie weg van de massa. Geniet van rust, ruimte en natuur in ons 200 jaar oude huis.",
+                hero_btn: "Ontdek & Reserveer",
+                about_label: "Onze Plek",
+                about_title: "Een Thuis Ver Weg Van Huis",
+                about_p1: "Een paar uur rijden van Nederland en u bent op vakantie. Midden in een groen landschap ligt onze chambre d'hôtes. Wij zijn Majella en Peter, en in 2016 hebben we dit prachtige, 200 jaar oude huis gekocht en volledig gerenoveerd.",
+                about_p2: "We delen deze plek graag met natuurliefhebbers, rustzoekers en wandelaars. We wonen hier samen met onze 4 honden, 2 katten, 2 schapen en kippen. Uw hond is bij ons (in overleg) dan ook van harte welkom! We hanteren een minimumleeftijd van 18 jaar voor onze gasten om de rust te garanderen.",
+                feat_dogs_title: "Honden Welkom",
+                feat_dogs_desc: "Zindelijk en sociaal? Neem uw viervoeter mee.",
+                feat_nature_title: "Puur Natuur",
+                feat_nature_desc: "Direct wandelen vanaf ons terrein aan de rivier.",
+                rooms_title: "Onze Gastenkamers",
+                rooms_desc: "Sfeervol en comfortabel ingericht, met behoud van originele balken. Alle kamers beschikken over een eigen badkamer, comfortabele boxspring, WiFi en een zitje.",
+                room_2p_desc: "Onze sfeervolle 2-persoonskamers. Ruim opgezet met heerlijk lichtinval en uitzicht op de groene omgeving.",
+                room_4p_desc: "Royale kamers, perfect als u net wat meer ruimte zoekt. Vernoemd naar de reeën en wilde zwijnen uit de bossen.",
+                sanitary_title: "Modern Sanitair",
+                sanitary_desc: "Rustieke charme gecombineerd met modern comfort. Alle kamers zijn uitgerust met frisse, goed onderhouden privé badkamers.",
+                dining_title: "Geniet van ons Diner",
+                dining_desc: "Enkele keren per week verzorgen we bij voldoende animo een heerlijk 4-gangendiner. We gebruiken zoveel mogelijk producten uit de moestuin of van lokale producenten.",
+                dining_menu: "Gezellig samen dineren met een lekker glas wijn en een goed gesprek. Seizoensafhankelijke menu's (vegetarisch mogelijk).",
+                grill_title: "Grillen op ons Eiland",
+                grill_desc: "Zelf avontuurlijk een houtvuur stoken en uw eten grillen op een prachtige plek aan de rivier. Wij zorgen voor salades, vlees/vega, hout én de afwas!",
+                book_title: "Reserveer uw Verblijf",
+                book_desc: "Kies uw gewenste data en controleer de beschikbaarheid. Wij verheugen ons op uw komst.",
+                label_checkin: "Aankomst",
+                label_checkout: "Vertrek",
+                label_guests: "Personen (Min. 18 jr)",
+                label_room: "Kamervoorkeur",
+                opt_any: "Geen voorkeur",
+                label_dog: "Ik neem een hond mee (max. 1, 2e in overleg)",
+                btn_check: "Controleer Beschikbaarheid",
+                loading_text: "Even zoeken in onze agenda...",
+                success_title: "Geweldig nieuws!",
+                success_desc: "Het lijkt erop dat we ruimte hebben op deze data. Klik hieronder om de aanvraag definitief naar ons door te sturen via e-mail.",
+                btn_confirm: "Bevestig Aanvraag",
+                footer_desc: "Chambres d'Hôtes, Bed & breakfast, Table d'Hôtes in het hart van de Franse Ardennen.",
+                footer_contact: "Contact",
+                footer_links: "Handig",
+                link_terms: "Algemene voorwaarden",
+                link_camper: "Camperplaats",
+                link_newyear: "Oud en Nieuw arrangement"
+            },
+            en: {
+                nav_about: "About Us",
+                nav_rooms: "Rooms",
+                nav_dining: "Dining",
+                nav_book: "Book Now",
+                hero_sub: "Bed & Breakfast, Table d'Hôtes",
+                hero_title: "Welcome to the French Ardennes",
+                hero_desc: "Holiday away from the crowds. Enjoy peace, space, and nature in our 200-year-old house.",
+                hero_btn: "Discover & Book",
+                about_label: "Our Place",
+                about_title: "A Home Away From Home",
+                about_p1: "Just a few hours drive from the Netherlands, right in the middle of a green landscape lies our B&B. We are Majella and Peter, and in 2016 we bought and fully renovated this beautiful 200-year-old house.",
+                about_p2: "We love to share this place with nature lovers, peace seekers, and hikers. We live here with our 4 dogs, 2 cats, 2 sheep, and chickens. Your dog is very welcome (upon consultation)! We have a minimum age policy of 18 years to guarantee a peaceful stay.",
+                feat_dogs_title: "Dogs Welcome",
+                feat_dogs_desc: "House-trained and social? Bring your four-legged friend.",
+                feat_nature_title: "Pure Nature",
+                feat_nature_desc: "Start hiking directly from our riverside property.",
+                rooms_title: "Our Guest Rooms",
+                rooms_desc: "Atmospheric and comfortably furnished, retaining original wooden beams. All rooms feature a private bathroom, comfortable box-spring beds, WiFi, and a seating area.",
+                room_2p_desc: "Our cozy 2-person rooms. Spacious with lovely natural light and views of the green surroundings.",
+                room_4p_desc: "Generous rooms, perfect if you need a bit more space. Named after the deer and wild boars from the forests.",
+                sanitary_title: "Modern Sanitary",
+                sanitary_desc: "Rustic charm combined with modern comfort. All rooms are equipped with fresh, well-maintained private bathrooms.",
+                dining_title: "Enjoy our Dinner",
+                dining_desc: "Several times a week, if there is enough interest, we provide a delicious 4-course dinner. We use products from our kitchen garden or local producers as much as possible.",
+                dining_menu: "Enjoy dining together with a nice glass of wine and good conversation. Seasonal menus (vegetarian options available).",
+                grill_title: "Grilling on our Island",
+                grill_desc: "Adventurous wood fire building and grilling your food in a beautiful spot by the river. We provide salads, meat/veg, wood, AND do the dishes!",
+                book_title: "Book Your Stay",
+                book_desc: "Choose your dates and check availability. We look forward to welcoming you.",
+                label_checkin: "Check-in",
+                label_checkout: "Check-out",
+                label_guests: "Guests (Min. 18 yrs)",
+                label_room: "Room Preference",
+                opt_any: "No preference",
+                label_dog: "I am bringing a dog (max 1, 2nd in consultation)",
+                btn_check: "Check Availability",
+                loading_text: "Checking our calendar...",
+                success_title: "Great news!",
+                success_desc: "It looks like we have availability on these dates. Click below to finalize your request via email.",
+                btn_confirm: "Confirm Request",
+                footer_desc: "Chambres d'Hôtes, Bed & breakfast, Table d'Hôtes in the heart of the French Ardennes.",
+                footer_contact: "Contact",
+                footer_links: "Useful Links",
+                link_terms: "Terms and conditions",
+                link_camper: "Motorhome pitch",
+                link_newyear: "New Year's package"
+            }
+        };
+
+        let currentLang = 'nl';
+
+        function setLang(lang) {
+            currentLang = lang;
+            
+            // Update UI text
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    // check if it's an input/button or normal element
+                    if (el.tagName === 'INPUT' && el.type === 'submit') {
+                        el.value = translations[lang][key];
+                    } else {
+                        // Keep inner icons if they exist (like in the check button)
+                        const icon = el.querySelector('i');
+                        if(icon) {
+                            el.innerHTML = translations[lang][key] + ' ' + icon.outerHTML;
+                        } else {
+                            el.innerText = translations[lang][key];
+                        }
+                    }
+                }
+            });
+
+            // Update toggle styling
+            const btnNl = document.getElementById('btn-nl');
+            const btnEn = document.getElementById('btn-en');
+            const btnNlMob = document.getElementById('btn-nl-mob');
+            const btnEnMob = document.getElementById('btn-en-mob');
+
+            if (lang === 'nl') {
+                btnNl.className = "font-bold text-brand-green underline underline-offset-4";
+                btnEn.className = "text-gray-400 hover:text-brand-dark transition";
+                btnNlMob.className = "font-bold text-brand-green underline underline-offset-4";
+                btnEnMob.className = "text-gray-400";
+            } else {
+                btnEn.className = "font-bold text-brand-green underline underline-offset-4";
+                btnNl.className = "text-gray-400 hover:text-brand-dark transition";
+                btnEnMob.className = "font-bold text-brand-green underline underline-offset-4";
+                btnNlMob.className = "text-gray-400";
+            }
+        }
+
+        // 2. Booking Module Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            const checkinInput = document.getElementById('checkin');
+            const checkoutInput = document.getElementById('checkout');
+            
+            checkinInput.setAttribute('min', today);
+            
+            checkinInput.addEventListener('change', (e) => {
+                const selectedDate = e.target.value;
+                checkoutInput.setAttribute('min', selectedDate);
+                // Auto set checkout to next day if empty or invalid
+                if(!checkoutInput.value || checkoutInput.value <= selectedDate) {
+                    const nextDay = new Date(selectedDate);
+                    nextDay.setDate(nextDay.getDate() + 1);
+                    checkoutInput.value = nextDay.toISOString().split('T')[0];
+                }
+            });
+
+            // Handle form submission
+            const bookingForm = document.getElementById('bookingForm');
+            const loadingDiv = document.getElementById('bookingLoading');
+            const feedbackDiv = document.getElementById('bookingFeedback');
+            const btnSubmit = document.getElementById('btn-submit');
+
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Hide submit button, show loading
+                btnSubmit.style.display = 'none';
+                loadingDiv.style.display = 'block';
+                feedbackDiv.style.display = 'none';
+
+                // Simulate API Call / Calendar check
+                setTimeout(() => {
+                    loadingDiv.style.display = 'none';
+                    feedbackDiv.style.display = 'block';
+                }, 1500);
+            });
+            
+            // Navbar scroll effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if(window.scrollY > 50) {
+                    navbar.classList.add('shadow-md');
+                } else {
+                    navbar.classList.remove('shadow-md');
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
